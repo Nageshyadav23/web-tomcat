@@ -2,11 +2,6 @@ pipeline {
     agent any
 
     stages {
-        stage('Code') {
-            steps {
-              git 'https://github.com/ramyachetty/web-app.git'
-            }
-        }
         stage('code-build') {
             steps {
                  sh "mvn clean package"
@@ -14,12 +9,22 @@ pipeline {
         }
         stage('Image-build') {
             steps {
-                sh 'docker build -t tomcat:app .'
+                sh 'docker build -t nageshyadavc/tomcat:v1 .'
+            }
+        }
+        stage('img-push') {
+            steps {
+                script{
+                    withDockerRegistry(credentialsId: 'docker') {
+                         sh ' docker push nageshyadavc/tomcat:v1'
+                             }
+                    }
+               
             }
         }
         stage('Deploy') {
             steps {
-              sh 'docker run -itd --name app1 -p 8081:8080 tomcat:app'
+              sh 'docker run -itd --name app1 -p 8085:8080 nageshyadavc/tomcat:v1'
             }
         }
     }
