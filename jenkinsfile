@@ -24,7 +24,7 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-              sh 'docker run -itd --name app2 -p 8086:8080 nageshyadavc/tomcat:v1'
+              sh 'docker run -itd --name nydocapp -p 8086:8080 nageshyadavc/tomcat:v1'
             }
         }
     }
